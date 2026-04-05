@@ -1,0 +1,50 @@
+<div class="min-h-screen flex items-center justify-center bg-[radial-gradient(circle_at_20%_20%,rgba(255,214,130,0.28),transparent_45%),radial-gradient(circle_at_80%_70%,rgba(120,80,255,0.18),transparent_50%),linear-gradient(135deg,#050505,#0b0703)] p-6">
+
+  <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+
+    <!-- FORM -->
+    <div class="bg-white/80 backdrop-blur-md p-6 rounded-2xl shadow-xl border border-gray-200">
+      <h2 class="text-2xl font-bold mb-4 text-gray-700">IT Summit Registration</h2>
+
+      <form [formGroup]="registrationForm" class="space-y-4">
+
+        <div>
+          <label class="block text-sm font-medium">Full Name</label>
+          <input
+            type="text"
+            formControlName="fullName"
+            class="w-full p-3 border border-gray-300 rounded-lg mt-1 focus:ring-2 focus:ring-yellow-400 focus:outline-none"
+          />
+
+          <span
+            *ngIf="registrationForm.controls.fullName.invalid && registrationForm.controls.fullName.touched"
+            class="text-red-500 text-sm"
+          >
+            Name must be at least 3 characters.
+          </span>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium">Role</label>
+          <select formControlName="role"
+            class="w-full p-3 border border-gray-300 rounded-lg mt-1">
+            <option>Student</option>
+            <option>Faculty</option>
+            <option>Guest</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input type="checkbox" formControlName="vipPass">
+          <label>VIP Pass</label>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- BADGE -->
+    <app-badge [form]="registrationForm"></app-badge>
+
+  </div>
+
+</div>

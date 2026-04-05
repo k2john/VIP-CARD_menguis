@@ -1,0 +1,88 @@
+<div *ngIf="form.valid" class="flex justify-center items-center w-full">
+
+
+  <div *ngIf="form.value.vipPass; else standardCard" class="w-full flex justify-center">
+
+    <div class="vip-card relative w-[340px] h-[200px] sm:w-[460px] sm:h-[260px] rounded-[22px] overflow-hidden">
+
+
+      <div class="vip-bg absolute inset-0"></div>
+      <div class="vip-brush absolute inset-0"></div>
+      <div class="vip-curve absolute"></div>
+      <div class="vip-shine absolute"></div>
+
+
+      <div class="relative z-10 h-full p-4 sm:p-6 text-[#ffd700]">
+        <div class="vip-left h-full flex flex-col min-h-0">
+
+        <div class="text-base sm:text-lg leading-none">ISUFST</div>
+
+        <div class="text-4xl sm:text-5xl font-bold tracking-[6px] drop-shadow-[0_0_10px_gold] leading-none mt-1">
+          VIP
+        </div>
+
+        <div class="text-xs sm:text-sm tracking-[3px] -mt-1 leading-none">CARD</div>
+
+        <div class="vip-name mt-2 sm:mt-3 text-sm sm:text-xl italic leading-tight">
+          {{ form.value.fullName }}
+        </div>
+
+
+        <div class="vip-details mt-auto pt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] sm:text-sm leading-snug">
+          <div>ID: <strong class="vip-mono">{{ memberId }}</strong></div>
+          <div>No: <strong class="vip-mono">{{ memberNumber }}</strong></div>
+          <div>Since: <strong class="vip-mono">{{ memberSinceYear }}</strong></div>
+          <div>Valid: <strong class="vip-mono">{{ validThruDate | date:'MM / y' }}</strong></div>
+        </div>
+        </div>
+      </div>
+
+
+      <div class="vip-badge">
+        <span>EXCLUSIVE</span>
+        <span>ACCESS</span>
+      </div>
+
+    </div>
+  </div>
+
+  <ng-template #standardCard>
+    <div class="relative w-[340px] h-[200px] rounded-2xl overflow-hidden shadow-xl hover:scale-105 transition">
+
+      <div class="absolute inset-0 bg-gradient-to-br from-yellow-200 via-yellow-400 to-yellow-700"></div>
+      <div class="absolute inset-0 bg-black/10"></div>
+
+      <div class="relative h-full flex flex-col justify-between p-5 text-black">
+
+        <div class="flex justify-between">
+          <div>
+            <h3 class="text-sm font-bold tracking-widest">EVENT PASS</h3>
+            <p class="text-xs">{{ form.value.role }}</p>
+          </div>
+          <div>🎟️</div>
+        </div>
+
+        <div class="text-center">
+          <h2 class="standard-name text-lg font-bold leading-tight">
+            {{ form.value.role | rolePrefix }}
+            {{ form.value.fullName | uppercase }}
+          </h2>
+        </div>
+
+        <div class="flex justify-between text-xs">
+          <div>
+            <p>ID</p>
+            <strong>{{ memberId }}</strong>
+          </div>
+
+          <div class="text-right">
+            <p>VALID</p>
+            <strong>{{ today | date:'shortDate' }}</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </ng-template>
+
+</div>
